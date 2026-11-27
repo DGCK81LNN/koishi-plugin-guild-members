@@ -151,7 +151,7 @@ class GuildMembersService extends Service {
       item =>
         item.platform === platform && item.guildId === guildId && item.userId === userId,
     )
-    if (pending && (!fields || fields.every(field => field in pending))) return pending
+    if (pending && fields && fields.every(field => field in pending)) return pending
     const [data] = await this.context.database.get(
       "guildMember",
       {
